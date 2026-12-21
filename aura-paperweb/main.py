@@ -89,7 +89,7 @@ def workbooks():
     return page("Workbook explorer", H1("Aura workbook ecosystem"),
         P("The workbook is intended to be the shared data hub for mathematics, physics, AI, quantum experiments, simulations, and governed research.", cls="lead"),
         Div(Span("SOURCE STATUS · NOT VERIFIED IN THIS REPOSITORY", cls="pill"), H2("Aura_Full_Project.xlsl"),
-            P("The supplied source repository is not accessible through the connected GitHub account in this session. The catalogue below therefore describes the user's specification, not a verified inspection of the workbook binary."),
+            P("The requested Web4application source repository is not available through the connected account. A related ", A("read-only fork", href="https://github.com/Qubuhub-org/Paperweb.aura.build"), " is visible, but its tree contains multiple .xlsl/.xlsx candidates, including empty and duplicate-content files. The canonical workbook cannot be selected safely yet; this catalogue remains specification-derived."),
             P(A("Open the referenced GitHub repository", href="https://github.com/Web4application/Aura_Full_Project.xlsl"), " · ", A("Browse workbook sheets", href="/sheets")), cls="notice"),
         cards([{"title":"Core workbook","description":"Overview, Data, AI Input, Quantum Input, Results, and shared metadata.","href":"/docs/sheets/overview","kicker":"WORKBOOK LAYER"},
                {"title":"Mathematics & physics","description":"Pure mathematics, further mathematics, applied physics, advanced mathematics, and experiments.","href":"/docs/sheets/advanced-mathematics","kicker":"STEM"},
