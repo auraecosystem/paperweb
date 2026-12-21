@@ -52,7 +52,7 @@ CATALOG = {
  'version':'0.1.0',
  'project':{'name':'AURA.PAPERWEB','title':'The intelligence web','author':'Seriki Yakub','license':'MIT','status':'documentation-prototype'},
  'extensions':[{'name':n,'slug':s,'namespace':n,'purpose':p,'status':'documented-design'} for n,s,p in EXTENSIONS],
- 'sheets':[{'name':n,'slug':slug(n),'group':g,'purpose':p,'status':'documented-design'} for n,g,p in SHEETS],
+ 'sheets':[{'name':n,'slug':make_slug(n),'group':g,'purpose':p,'status':'documented-design'} for n,g,p in SHEETS],
  'functions':[{'name':'SUM_RANGE','namespace':'.xlmath','signature':'SUM_RANGE(range)','purpose':'Adds numeric values in a continuous cell range.','status':'specification-example','note':'Supplied as an example; implementation in a workbook engine has not been verified.'}],
  'dataset':{'name':'Aura the Auracle','id':'yatin-superintelligence/Edge-Agent-Reasoning-WebSearch-260K','url':'https://huggingface.co/datasets/yatin-superintelligence/Edge-Agent-Reasoning-WebSearch-260K','config':'xlsl','file_pattern':'edge_reasoning_train_*.parquet','reported_metadata_examples':263098,'reported_metadata_bytes':712900000,'reported_narrative_examples':260293,'reported_narrative_tokens':692100000,'reported_compute_tokens':1470000000,'schema':[{'name':'batch_index_id','type':'int64'},{'name':'role','type':'string'},{'name':'industry','type':'string'},{'name':'os','type':'string'},{'name':'user_prompt','type':'string'},{'name':'agent_reasoning','type':'string'}],'status':'external-source-not-ingested'}
 }
