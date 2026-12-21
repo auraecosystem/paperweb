@@ -1,7 +1,13 @@
 import unittest
 from content import CATALOG, DOCS
+from main import app
 
 class CatalogTests(unittest.TestCase):
+    def test_app_registers_core_routes(self):
+        paths = {route.path for route in app.routes if hasattr(route, 'path')}
+        for path in ('/', '/explore', '/extensions', '/sheets', '/search', '/api/catalog', '/health'):
+            self.assertIn(path, paths)
+
     def test_registry_sections(self):
         for key in ("project", "extensions", "sheets", "functions", "dataset"):
             self.assertIn(key, CATALOG)
