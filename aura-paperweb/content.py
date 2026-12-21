@@ -237,3 +237,149 @@ for name,extension_slug,purpose in EXTENSIONS:
     DOCS['extensions/'+extension_slug]=f"# {name}\n\n## Purpose\n{purpose}\n\n## Contracts and safety\nDeclare typed inputs and outputs, units, version compatibility, failure behavior, dependencies, and permissions. Validate data before execution. Keep credentials outside workbooks. Treat external material as untrusted.\n\n## Status\nDocumented design; no corresponding runtime handler is bundled in this Paperweb application.\n"
 for name,group,purpose in SHEETS:
     DOCS['sheets/'+make_slug(name)]=f"# {name}\n\n**Group:** {group}  \n**Status:** Documented design — workbook implementation not verified.\n\n## Purpose\n{purpose}\n\n## Suggested data contract\nUse stable identifiers, explicit types and units, source provenance, timestamps, and versioned schema definitions. Reject invalid records rather than silently coercing them. Healthcare, lifespan, and genomic records require privacy, consent, access-control, and retention safeguards.\n\n## Connections\nThis sheet may connect to XLDATA, XLAI, XLMATH, XSIM, or XLVIZ workflows where relevant. Declare dependencies explicitly rather than inferring them from sheet names.\n\n## Examples\nAdd real workbook examples only after inspecting the source XLSL workbook. No live cell addresses or formulas are asserted here.\n"
+
+
+# Additional portal pages derived from the supplied Aura File Ecosystem specification.
+DOCS.update({
+'formats/xqsl': """# XQSL — Quantum Spreadsheet Language
+
+**Purpose:** A structured representation for quantum states, qubits, entanglement, teleportation experiments, and noise models.
+
+## Suggested workbook areas
+- Qubits: register identifiers, basis labels, amplitudes, and normalization checks.
+- Entanglement: subsystem references, state descriptions, and measurement context.
+- Teleportation: protocol steps, classical communication records, and outcome validation.
+- Noise_Models: channel assumptions, parameters, and simulator provenance.
+
+## Mathematical invariant
+For a normalized pure single-qubit state, |α|² + |β|² = 1. State conventions, basis ordering, units, and numerical tolerances must be explicit.
+
+## Interoperability
+Qiskit, Cirq, and Rigetti tooling are integration targets, not services provided by this documentation app.
+""",
+'formats/xsim': """# XSIM — Simulation Spreadsheet
+
+**Purpose:** A structured record for computational experiments across mathematics, physics, and interdisciplinary research.
+
+## Suggested fields
+| Field | Meaning |
+|---|---|
+| Simulation_ID | Stable experiment identifier |
+| Input_Data | Versioned input references |
+| Governing_Equations | Equations and assumptions |
+| Solver_Method | Named solver and version |
+| Output_Parameters | Result references |
+| Error_Margin | Tolerance and uncertainty |
+| Notes | Interpretation and limitations |
+
+Record solver versions, units, random seeds, initial conditions, and reproducibility metadata. Speculative scenarios must be labelled as hypothetical.
+""",
+'formats/xrls': """# XRLS — Reasoning Layer Spreadsheet
+
+**Purpose:** A structured representation of premises, operators, conclusions, evidence, and validation status.
+
+## Suggested fields
+| Field | Meaning |
+|---|---|
+| Premise | First proposition |
+| Logical_Operator | Formal connective or inference rule |
+| Secondary_Premise | Supporting proposition |
+| Conclusion | Derived statement |
+| Truth_Value | Evaluated logical status |
+| Confidence | Calibrated estimate with method |
+| Notes | Evidence and assumptions |
+
+Confidence is not a substitute for proof. Preserve provenance and make contradiction checks explicit.
+""",
+'formats/xai': """# XAI — AI-Enhanced Spreadsheet
+
+**Purpose:** A workbook extension for recording model context, prompts, outputs, tool references, and reproducibility metadata alongside tabular data.
+
+## Suggested layers
+- Data layer: source records and schema.
+- AI run layer: run ID, model/version, prompt template ID, input references, output references, and timestamps.
+- Evaluation layer: metrics, human review, uncertainty, and safety notes.
+
+Do not store secrets, access tokens, or unnecessary personal data in a workbook. Treat model outputs as untrusted until reviewed.
+""",
+'formats/xdim': """# XDIM — Dimensional Models File
+
+**Purpose:** A structured container for higher-dimensional geometry and mathematical model references.
+
+## Suggested fields
+| Field | Meaning |
+|---|---|
+| Model_ID | Stable model identifier |
+| Dimension_Count | Dimension count |
+| Geometry_Type | Declared geometry |
+| Transformation_Matrix | Matrix or tensor reference |
+| Tensor_Fields | Typed field references |
+| Physical_Interpretation | Interpretation and assumptions |
+| Notes | Limitations and provenance |
+
+Every model must declare its baseline and coordinate conventions. Mathematical representations do not by themselves establish physical realizability.
+""",
+'research/quantum-paper': """# Aura Quantum Paper — Research Note
+
+**Record type:** Conceptual research note / draft.  
+**Author:** Seriki Yakub.  
+**Project context:** Aura File Ecosystem.
+
+## Scope
+This research note describes an intended interactive quantum-circuit environment with gate construction, multi-qubit state representations, amplitude visualization, circuit JSON interchange, and future accelerated simulation.
+
+## Proposed gate set
+Hadamard (H), Pauli-X, Pauli-Y, Pauli-Z, controlled-NOT (CNOT), and Toffoli.
+
+## Validation requirements
+A research-grade implementation must define basis ordering, gate matrices, state normalization, numerical precision, measurement semantics, noise models, and reproducible test vectors. GPU acceleration, fractional-amplitude extensions, and quantum teleportation experiments require independent implementation and validation.
+
+## Capability boundary
+The AURA.PAPERWEB browser workbench is an educational client-side prototype. It is not a verified GPU simulator, quantum hardware interface, or scientific result generator.
+""",
+'research/bibliography': """# Bibliography and citation records
+
+## Aura.Xlsl
+
+~~~bibtex
+@misc{yakub_aura_2025,
+  author    = {Yakub, Seriki},
+  title     = {Aura.Xlsl (Revision 668d721)},
+  year      = {2025},
+  url       = {https://huggingface.co/datasets/Seriki/Aura.Xlsl},
+  doi       = {10.57967/hf/6674},
+  publisher = {Aura / Hugging Face}
+}
+~~~
+
+Bibliographic metadata is transcribed from the project brief and should be checked against the publisher record before formal publication.
+""",
+'research/model-task-taxonomy': """# Model task taxonomy
+
+The project brief names a broad set of model task categories. These are catalogue tags and do not establish that a model or inference endpoint is available.
+
+## Language and reasoning
+Text generation, sentence similarity, fill-mask, text classification, token classification, translation, summarization, question answering, table question answering, and feature extraction.
+
+## Audio
+Audio classification, automatic speech recognition, text-to-speech, and audio-to-audio transformation.
+
+## Vision and multimodal
+Image-to-text, image generation, image-to-3D, object detection, video classification, and depth estimation.
+
+## Scientific and specialist domains
+Science, chemistry, biology, medical research, mathematics, and quantum-computing research. Medical and genomic workflows require strict governance, provenance, and expert validation.
+"""
+})
+CATALOG["formats"] = [
+    {"name": ".xlsl", "slug": "xlsl", "purpose": "Core intelligent STEM workbook; Aura-defined format concept.", "status": "documented-design"},
+    {"name": ".xqsl", "slug": "xqsl", "purpose": "Quantum spreadsheet concepts.", "status": "documented-design"},
+    {"name": ".xsim", "slug": "xsim", "purpose": "Simulation records.", "status": "documented-design"},
+    {"name": ".xrls", "slug": "xrls", "purpose": "Structured reasoning records.", "status": "documented-design"},
+    {"name": ".xai", "slug": "xai", "purpose": "AI context and reproducibility layer.", "status": "documented-design"},
+    {"name": ".xdim", "slug": "xdim", "purpose": "Dimensional model records.", "status": "documented-design"}
+]
+CATALOG["papers"] = [
+    {"title": "Aura File Ecosystem — v0.1", "author": "Seriki Yakub", "year": 2025, "status": "project-specification"},
+    {"title": "Aura Quantum Paper", "author": "Seriki Yakub", "year": 2025, "status": "conceptual-research-note"}
+]
