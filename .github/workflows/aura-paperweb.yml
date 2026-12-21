@@ -1,0 +1,32 @@
+name: AURA.PAPERWEB checks
+
+on:
+  pull_request:
+    paths:
+      - "aura-paperweb/**"
+      - ".github/workflows/aura-paperweb.yml"
+  push:
+    branches: [main]
+    paths:
+      - "aura-paperweb/**"
+      - ".github/workflows/aura-paperweb.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aura-paperweb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: aura-paperweb/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q .
+      - run: python -m unittest discover -s tests -v
