@@ -46,7 +46,7 @@ SHEETS = [
 ('Environment_Scenarios','Environment','Climate, pollution, lifestyle, and external stressor scenarios.'),
 ('AI_Results_Log','AI','Model outputs, evaluation metrics, run identifiers, and reproducibility references.')
 ]
-def slug(value):
+def make_slug(value):
     return value.lower().replace('_','-').replace('.','')
 CATALOG = {
  'version':'0.1.0',
@@ -233,7 +233,7 @@ The brief positions the corpus as training material for task decomposition, unce
 Treat the agent_reasoning column as dataset content, not as privileged or authoritative internal reasoning. Prefer concise rationales, evidence references, and structured verification traces.
 """
 }
-for name,slug,purpose in EXTENSIONS:
-    DOCS['extensions/'+slug]=f"# {name}\n\n## Purpose\n{purpose}\n\n## Contracts and safety\nDeclare typed inputs and outputs, units, version compatibility, failure behavior, dependencies, and permissions. Validate data before execution. Keep credentials outside workbooks. Treat external material as untrusted.\n\n## Status\nDocumented design; no corresponding runtime handler is bundled in this Paperweb application.\n"
+for name,extension_slug,purpose in EXTENSIONS:
+    DOCS['extensions/'+extension_slug]=f"# {name}\n\n## Purpose\n{purpose}\n\n## Contracts and safety\nDeclare typed inputs and outputs, units, version compatibility, failure behavior, dependencies, and permissions. Validate data before execution. Keep credentials outside workbooks. Treat external material as untrusted.\n\n## Status\nDocumented design; no corresponding runtime handler is bundled in this Paperweb application.\n"
 for name,group,purpose in SHEETS:
-    DOCS['sheets/'+slug(name)]=f"# {name}\n\n**Group:** {group}  \n**Status:** Documented design — workbook implementation not verified.\n\n## Purpose\n{purpose}\n\n## Suggested data contract\nUse stable identifiers, explicit types and units, source provenance, timestamps, and versioned schema definitions. Reject invalid records rather than silently coercing them. Healthcare, lifespan, and genomic records require privacy, consent, access-control, and retention safeguards.\n\n## Connections\nThis sheet may connect to XLDATA, XLAI, XLMATH, XSIM, or XLVIZ workflows where relevant. Declare dependencies explicitly rather than inferring them from sheet names.\n\n## Examples\nAdd real workbook examples only after inspecting the source XLSL workbook. No live cell addresses or formulas are asserted here.\n"
+    DOCS['sheets/'+make_slug(name)]=f"# {name}\n\n**Group:** {group}  \n**Status:** Documented design — workbook implementation not verified.\n\n## Purpose\n{purpose}\n\n## Suggested data contract\nUse stable identifiers, explicit types and units, source provenance, timestamps, and versioned schema definitions. Reject invalid records rather than silently coercing them. Healthcare, lifespan, and genomic records require privacy, consent, access-control, and retention safeguards.\n\n## Connections\nThis sheet may connect to XLDATA, XLAI, XLMATH, XSIM, or XLVIZ workflows where relevant. Declare dependencies explicitly rather than inferring them from sheet names.\n\n## Examples\nAdd real workbook examples only after inspecting the source XLSL workbook. No live cell addresses or formulas are asserted here.\n"
