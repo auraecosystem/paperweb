@@ -30,6 +30,18 @@ class ResearchPageTests(unittest.TestCase):
         self.assertIn("object-detection", categories["Vision"])
         self.assertIn("reinforcement-learning", categories["Specialist"])
 
+    def test_workbook_registry_includes_quantum_workflow_sheets(self):
+        names = {item["name"] for item in CATALOG["sheets"]}
+        self.assertIn("Teleportation_Simulation", names)
+        self.assertIn("AI_Quantum_Workflows", names)
+        self.assertEqual(len(names), 33)
+
+    def test_project_metadata_is_exposed(self):
+        metadata = CATALOG["project_metadata"]
+        self.assertEqual(metadata["author"], "Seriki Yakub")
+        self.assertEqual(metadata["year"], 2025)
+        self.assertEqual(metadata["paper_type"], "scientific_paper")
+
     def test_catalogue_does_not_claim_dataset_ingestion(self):
         self.assertEqual(CATALOG["dataset"]["status"], "external-source-not-ingested")
 
