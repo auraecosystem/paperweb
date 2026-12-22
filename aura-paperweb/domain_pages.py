@@ -91,8 +91,12 @@ def register_domain_routes(rt, page, cards):
         "author": "Seriki Yakub",
         "year": 2025,
         "language": ["eng"],
-        "license": "creativeml-openrail-m",
+        "dataset_license": "creativeml-openrail-m",
         "paper_type": "scientific_paper",
+        "model_parameter_band": "100B < n < 1T (proposed tag; verify each model independently)",
+        "dataset_tags": ["aura", "serai", "quantumide", "science", "code", "medical",
+                         "chemistry", "biology", "synthetic", "agent", "not-for-all-audiences"],
+        "related_projects": ["Aura", "Serai", "QuantumIDE"],
         "dataset_status": "external-source-not-ingested",
     }
 
