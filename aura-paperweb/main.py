@@ -3,6 +3,7 @@ import json
 import markdown
 from fasthtml.common import *
 from content import CATALOG, DOCS
+from service_integration import register_service_routes
 
 CSS = """
 :root{color-scheme:dark;--bg:#070b13;--panel:#101827;--panel2:#142238;--line:#27364c;--ink:#eef4ff;--muted:#9eacc1;--cyan:#72ead8;--violet:#b7a4ff;--gold:#e8c98a}
@@ -18,7 +19,7 @@ def page(title, *content):
                   A("Quantum", href="/quantum"), A("Research", href="/research"),
                   A("Science", href="/science"), A("Notebooks", href="/notebooks"),
                   A("Datasets", href="/datasets"), A("Gallery", href="/gallery"),
-                  A("Docs", href="/docs/index"), cls="navlinks"), cls="nav wrap")
+                  A("Service", href="/service"), A("Docs", href="/docs/index"), cls="navlinks"), cls="nav wrap")
     footer = Div(Div(P("AURA.PAPERWEB · The intelligence web"), P("AURA File Ecosystem v0.1 · Seriki Yakub · 2025"), cls="footer-grid"), cls="wrap")
     return Titled(title + " · AURA.PAPERWEB", Header(nav, cls="topbar"), Main(Div(*content, cls="wrap")), Footer(footer, cls="footer"))
 
@@ -217,5 +218,6 @@ def health():return JSONResponse({"status":"ok","service":"aura-paperweb","catal
 
 from domain_pages import register_domain_routes
 register_domain_routes(rt, page, cards)
+register_service_routes(rt)
 
 if __name__=="__main__":serve()
