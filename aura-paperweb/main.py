@@ -16,6 +16,8 @@ def page(title, *content):
               Div(A("Explore", href="/explore"), A("Papers", href="/papers"),
                   A("Workbooks", href="/workbooks"), A("Formats", href="/formats"),
                   A("Quantum", href="/quantum"), A("Research", href="/research"),
+                  A("Science", href="/science"), A("Notebooks", href="/notebooks"),
+                  A("Datasets", href="/datasets"), A("Gallery", href="/gallery"),
                   A("Docs", href="/docs/index"), cls="navlinks"), cls="nav wrap")
     footer = Div(Div(P("AURA.PAPERWEB · The intelligence web"), P("AURA File Ecosystem v0.1 · Seriki Yakub · 2025"), cls="footer-grid"), cls="wrap")
     return Titled(title + " · AURA.PAPERWEB", Header(nav, cls="topbar"), Main(Div(*content, cls="wrap")), Footer(footer, cls="footer"))
@@ -49,7 +51,7 @@ def home():
                 Div(A("Explore the library", href="/explore", cls="btn"), A("Open quantum lab", href="/playground", cls="btn secondary"), cls="actions"),
                 cls="hero"),
         Div(Div(Strong("06"), Span("file-format concepts"), cls="stat"),
-            Div(Strong("31"), Span("workbook sheet concepts"), cls="stat"),
+            Div(Strong("33"), Span("workbook sheet concepts"), cls="stat"),
             Div(Strong("12"), Span("extension namespaces"), cls="stat"),
             Div(Strong("01"), Span("connected research portal"), cls="stat"), cls="statrow"),
         H2("Explore the research universe"),
@@ -58,7 +60,12 @@ def home():
                {"title":"File format registry","description":"Understand XLSL, XQSL, XSIM, XRLS, XAI, and XDIM.","href":"/formats","kicker":"AURA FORMATS"},
                {"title":"Quantum laboratory","description":"Explore circuit concepts and the browser-based circuit workbench.","href":"/quantum","kicker":"QUANTUM COMPUTING"},
                {"title":"AI & model research","description":"Model task categories, dataset provenance, evaluation, and responsible use.","href":"/research","kicker":"AI RESEARCH"},
-               {"title":"Developer documentation","description":"Architecture, extension contracts, APIs, and contribution guides.","href":"/docs/index","kicker":"DOCUMENTATION"}]),
+               {"title":"Developer documentation","description":"Architecture, extension contracts, APIs, and contribution guides.","href":"/docs/index","kicker":"DOCUMENTATION"},
+               {"title":"Scientific domains","description":"Dedicated pages for mathematics, physics, medicine, biology, chemistry, and quantum research.","href":"/science","kicker":"DISCIPLINES"},
+               {"title":"Research notebooks","description":"Notebook workflows, reproducibility, and computational experiments.","href":"/notebooks","kicker":"NOTEBOOKS"},
+               {"title":"Dataset library","description":"Dataset sources, schema, licensing, and ingestion validation.","href":"/datasets","kicker":"DATA"},
+               {"title":"Visual research library","description":"Project images and scientific visual references.","href":"/gallery","kicker":"VISUALS"},
+               {"title":"Developer API","description":"Catalogue and health endpoints with future integration boundaries.","href":"/api","kicker":"API"}]),
         Div(H2("Research should be inspectable"), P("Every page distinguishes implemented software from documented designs, experimental prototypes, and proposed capabilities. A description of a GPU backend, model, or simulator is not proof that the service is deployed."), cls="band"))
 
 @rt("/explore")
@@ -207,5 +214,8 @@ def api_catalog():return JSONResponse(CATALOG)
 
 @rt("/health")
 def health():return JSONResponse({"status":"ok","service":"aura-paperweb","catalog_version":CATALOG["version"]})
+
+from domain_pages import register_domain_routes
+register_domain_routes(rt, page, cards)
 
 if __name__=="__main__":serve()

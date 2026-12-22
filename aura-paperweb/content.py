@@ -27,6 +27,8 @@ SHEETS = [
 ('Genomic','Biology','Genomic annotations and variant references for research workflows.'),
 ('AI_Pipeline_Config','AI','Pipeline configuration, model versions, parameters, and reproducibility metadata.'),
 ('Quantum_Results','Quantum','Quantum experiment outputs, backend metadata, and measurement summaries.'),
+('Teleportation_Simulation','Quantum','Quantum teleportation protocol records, state-transfer assumptions, circuit steps, and outcome validation.'),
+('AI_Quantum_Workflows','AI & Quantum','Linked AI-assisted quantum experiment plans, model references, circuit inputs, and reproducibility metadata.'),
 ('Pure_Mathematics','STEM','Definitions, identities, proofs, and pure mathematics problems.'),
 ('Further_Mathematics','STEM','Advanced topics including calculus, algebra, matrices, and differential equations.'),
 ('Applied_Physics','STEM','Physical models, constants, governing equations, and measured quantities.'),
