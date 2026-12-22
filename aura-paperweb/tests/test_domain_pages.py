@@ -41,6 +41,8 @@ class ResearchPageTests(unittest.TestCase):
         self.assertEqual(metadata["author"], "Seriki Yakub")
         self.assertEqual(metadata["year"], 2025)
         self.assertEqual(metadata["paper_type"], "scientific_paper")
+        self.assertEqual(metadata["dataset_license"], "creativeml-openrail-m")
+        self.assertIn("QuantumIDE", metadata["related_projects"])
 
     def test_catalogue_does_not_claim_dataset_ingestion(self):
         self.assertEqual(CATALOG["dataset"]["status"], "external-source-not-ingested")
