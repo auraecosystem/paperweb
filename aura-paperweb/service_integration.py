@@ -9,7 +9,7 @@ import os
 from urllib.parse import urlsplit
 
 import httpx
-from fasthtml.common import Button, Div, H1, H2, Input, Main, P, Script, Titled
+from fasthtml.common import A, Button, Div, H1, H2, Input, Main, P, Script, Titled
 from starlette.requests import Request
 from starlette.responses import JSONResponse, Response
 
@@ -68,6 +68,13 @@ async def _proxy_json(path: str, *, params=None):
 
 
 async def _proxy_upload(request: Request, path: str, expected_suffix: str):
+    content_length = request.headers.get("content-length")
+    if content_length:
+        try:
+            if int(content_length) > MAX_UPLOAD_BYTES + 1_048_576:
+                return JSONResponse({"error": "Upload exceeds the portal request size limit."}, status_code=413)
+        except ValueError:
+            return JSONResponse({"error": "Invalid Content-Length header."}, status_code=400)
     try:
         form = await request.form()
     except Exception:
@@ -197,6 +204,7 @@ def service_page():
     return Titled(
         "Companion service · AURA.PAPERWEB",
         Main(
+            A("← Back to AURA.PAPERWEB", href="/"),
             H1("Connected workbook service"),
             P("This portal connects to the separate Aura.paperweb API through a server-side bridge. Configure AURA_PAPERWEB_API_URL on the portal deployment to enable it."),
             Div("Checking service configuration…", id="service-state", cls="notice", aria_live="polite"),
