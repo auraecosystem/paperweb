@@ -85,6 +85,16 @@ def register_domain_routes(rt, page, cards):
         for slug, item in DOMAIN_PAGES.items()
     ]
     CATALOG["model_task_categories"] = MODEL_TASK_CATEGORIES
+    CATALOG["project_metadata"] = {
+        "pretty_name": "Xlslpaper / AURA.PAPERWEB",
+        "project": "Aura File Ecosystem — v0.1",
+        "author": "Seriki Yakub",
+        "year": 2025,
+        "language": ["eng"],
+        "license": "creativeml-openrail-m",
+        "paper_type": "scientific_paper",
+        "dataset_status": "external-source-not-ingested",
+    }
 
     @rt("/science")
     def science_index():
