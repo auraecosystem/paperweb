@@ -60,7 +60,12 @@ def home():
                {"title":"File format registry","description":"Understand XLSL, XQSL, XSIM, XRLS, XAI, and XDIM.","href":"/formats","kicker":"AURA FORMATS"},
                {"title":"Quantum laboratory","description":"Explore circuit concepts and the browser-based circuit workbench.","href":"/quantum","kicker":"QUANTUM COMPUTING"},
                {"title":"AI & model research","description":"Model task categories, dataset provenance, evaluation, and responsible use.","href":"/research","kicker":"AI RESEARCH"},
-               {"title":"Developer documentation","description":"Architecture, extension contracts, APIs, and contribution guides.","href":"/docs/index","kicker":"DOCUMENTATION"}]),
+               {"title":"Developer documentation","description":"Architecture, extension contracts, APIs, and contribution guides.","href":"/docs/index","kicker":"DOCUMENTATION"},
+               {"title":"Scientific domains","description":"Dedicated pages for mathematics, physics, medicine, biology, chemistry, and quantum research.","href":"/science","kicker":"DISCIPLINES"},
+               {"title":"Research notebooks","description":"Notebook workflows, reproducibility, and computational experiments.","href":"/notebooks","kicker":"NOTEBOOKS"},
+               {"title":"Dataset library","description":"Dataset sources, schema, licensing, and ingestion validation.","href":"/datasets","kicker":"DATA"},
+               {"title":"Visual research library","description":"Project images and scientific visual references.","href":"/gallery","kicker":"VISUALS"},
+               {"title":"Developer API","description":"Catalogue and health endpoints with future integration boundaries.","href":"/api","kicker":"API"}]),
         Div(H2("Research should be inspectable"), P("Every page distinguishes implemented software from documented designs, experimental prototypes, and proposed capabilities. A description of a GPU backend, model, or simulator is not proof that the service is deployed."), cls="band"))
 
 @rt("/explore")
