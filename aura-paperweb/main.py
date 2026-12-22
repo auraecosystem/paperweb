@@ -16,6 +16,8 @@ def page(title, *content):
               Div(A("Explore", href="/explore"), A("Papers", href="/papers"),
                   A("Workbooks", href="/workbooks"), A("Formats", href="/formats"),
                   A("Quantum", href="/quantum"), A("Research", href="/research"),
+                  A("Science", href="/science"), A("Notebooks", href="/notebooks"),
+                  A("Datasets", href="/datasets"), A("Gallery", href="/gallery"),
                   A("Docs", href="/docs/index"), cls="navlinks"), cls="nav wrap")
     footer = Div(Div(P("AURA.PAPERWEB · The intelligence web"), P("AURA File Ecosystem v0.1 · Seriki Yakub · 2025"), cls="footer-grid"), cls="wrap")
     return Titled(title + " · AURA.PAPERWEB", Header(nav, cls="topbar"), Main(Div(*content, cls="wrap")), Footer(footer, cls="footer"))
@@ -207,5 +209,8 @@ def api_catalog():return JSONResponse(CATALOG)
 
 @rt("/health")
 def health():return JSONResponse({"status":"ok","service":"aura-paperweb","catalog_version":CATALOG["version"]})
+
+from domain_pages import register_domain_routes
+register_domain_routes(rt, page, cards)
 
 if __name__=="__main__":serve()
