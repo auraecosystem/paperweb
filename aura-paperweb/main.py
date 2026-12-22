@@ -51,7 +51,7 @@ def home():
                 Div(A("Explore the library", href="/explore", cls="btn"), A("Open quantum lab", href="/playground", cls="btn secondary"), cls="actions"),
                 cls="hero"),
         Div(Div(Strong("06"), Span("file-format concepts"), cls="stat"),
-            Div(Strong("31"), Span("workbook sheet concepts"), cls="stat"),
+            Div(Strong("33"), Span("workbook sheet concepts"), cls="stat"),
             Div(Strong("12"), Span("extension namespaces"), cls="stat"),
             Div(Strong("01"), Span("connected research portal"), cls="stat"), cls="statrow"),
         H2("Explore the research universe"),
