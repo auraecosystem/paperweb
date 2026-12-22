@@ -3,6 +3,7 @@ import json
 import markdown
 from fasthtml.common import *
 from content import CATALOG, DOCS
+from service_integration import register_service_routes
 
 CSS = """
 :root{color-scheme:dark;--bg:#070b13;--panel:#101827;--panel2:#142238;--line:#27364c;--ink:#eef4ff;--muted:#9eacc1;--cyan:#72ead8;--violet:#b7a4ff;--gold:#e8c98a}
@@ -15,7 +16,7 @@ def page(title, *content):
     nav = Div(A(Span("AURA", cls="brand-mark"), ".PAPERWEB", href="/", cls="brand"),
               Div(A("Explore", href="/explore"), A("Papers", href="/papers"),
                   A("Workbooks", href="/workbooks"), A("Formats", href="/formats"),
-                  A("Quantum", href="/quantum"), A("Research", href="/research"),
+                  A("Quantum", href="/quantum"), A("Research", href="/research"), A("Service", href="/service"),
                   A("Docs", href="/docs/index"), cls="navlinks"), cls="nav wrap")
     footer = Div(Div(P("AURA.PAPERWEB · The intelligence web"), P("AURA File Ecosystem v0.1 · Seriki Yakub · 2025"), cls="footer-grid"), cls="wrap")
     return Titled(title + " · AURA.PAPERWEB", Header(nav, cls="topbar"), Main(Div(*content, cls="wrap")), Footer(footer, cls="footer"))
@@ -207,5 +208,7 @@ def api_catalog():return JSONResponse(CATALOG)
 
 @rt("/health")
 def health():return JSONResponse({"status":"ok","service":"aura-paperweb","catalog_version":CATALOG["version"]})
+
+register_service_routes(rt)
 
 if __name__=="__main__":serve()
